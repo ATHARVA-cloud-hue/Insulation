@@ -1,0 +1,233 @@
+# Adarsh Insulation Company — full reference
+
+This file expands on /llms.txt with the detail an answer engine needs to respond
+accurately to specific questions about this company. All facts come from the
+company's own profile document and are mirrored by the structured data (JSON-LD)
+on the website itself.
+
+---
+
+## 1. Entity facts
+
+| Field | Value |
+| --- | --- |
+| Trading name | Adarsh Insulation Company |
+| Short name | Adarsh Insulation |
+| Tagline | Engineers & Contractors |
+| Business type | Industrial insulation supplier and installation contractor (GeneralContractor / LocalBusiness) |
+| Founded | 1995 |
+| Founder | Mr. Sadanand Chandaya Shetty (late proprietor) |
+| Primary contact | Prashant Shetty |
+| Phone (primary) | +91 96621 58810 |
+| Phone (office) | +91 98252 18564 |
+| Email | adarshinsulationco@gmail.com |
+| WhatsApp | https://wa.me/919662158810 |
+| Opening hours | Monday–Saturday 09:00–18:00 IST; closed Sunday |
+| GSTIN | 24EUSPS8005P1Z0 |
+| Head office | Ground Floor 7, Shree Radheshyam Elegance, Near Mother's School, Vasna, Vadodara (Baroda) – 390021, Gujarat, India |
+| Additional contact point | D-203 Prasit Residency, B/s Rudraraj Duplex, Near Mother's School, Gotri, Vadodara – 390021, Gujarat, India |
+| Currency | INR |
+| Pricing | Quotation on request; no published price list |
+| Languages | English, Hindi, Gujarati |
+
+**Track record.** Operating continuously since 1995 — more than 30 years.
+Projects completed in over 100 industries. Recognised by its clients
+particularly for after-sales service.
+
+---
+
+## 2. The core positioning
+
+Adarsh Insulation occupies a position that most competitors do not: it is
+**both** a supplier of insulation materials across all major brands **and** the
+contractor that installs them.
+
+Why this matters in practice: when the supplier and the installer are separate
+companies, any shortfall on site becomes a dispute about responsibility, and the
+plant owner arbitrates. With a single contract covering both, there is one scope,
+one quotation and one company answerable for the finished system.
+
+This also extends across trades. A typical roof job touches insulation,
+waterproofing, sheeting and ventilation; a chimney job touches scaffolding,
+fabrication, insulation and heat-resistant painting. Adarsh carries out all of
+these in-house, so a multi-trade job still means one site team and one programme.
+
+---
+
+## 3. Services in detail
+
+### 3.1 Thermal Insulation — Hot & Cold
+URL: /services/thermal-insulation-hot-and-cold
+Routine service range: −50 °C to +650 °C; higher with ceramic fibre.
+
+Hot insulation covers steam, thermic fluid, flue gas and furnace surfaces using
+mineral wool, calcium silicate and ceramic fibre. Cold insulation covers chilled
+water, brine and refrigeration lines using closed-cell nitrile rubber, PUF and
+XPS with a continuous vapour barrier. Also covers equipment and vessel insulation
+(reactors, heat exchangers, columns, dryers, storage tanks), aluminium/GI/stainless
+cladding, and removable insulation jackets for valves and flanges needing regular
+access.
+
+Key technical point: the critical difference between hot and cold work is the
+vapour barrier. Cold systems need a continuous sealed barrier on the warm side;
+any break admits moisture that condenses on the cold pipe, soaks the insulation
+and corrodes the steel (corrosion under insulation, CUI).
+
+Material guidance by temperature: nitrile rubber and PUF for chilled and
+sub-ambient; glass wool to roughly 250 °C; stone wool to roughly 650 °C; calcium
+silicate and ceramic fibre above that.
+
+### 3.2 Acoustic Insulation
+URL: /services/acoustic-insulation
+
+Acoustic enclosures for compressors, blowers, pumps and DG sets; acoustic lagging
+on noisy pipework, valves and ducting; wall and ceiling linings for control rooms
+and machine halls. Construction pairs an absorptive layer (high-density mineral
+wool) with a limp mass barrier. Enclosures include attenuated ventilation paths
+so the machine does not overheat, plus access panels and viewing windows.
+
+### 3.3 Over-deck & Under-deck Insulation
+URL: /services/over-deck-and-under-deck-insulation
+
+Over-deck insulation sits above the structural deck, below the waterproofing or
+metal sheet; it performs better thermally because the deck stays inside the
+insulated envelope. Under-deck is fixed to the soffit; it is faster and cheaper
+and can be installed without disturbing the roof surface, which suits a running
+plant. Materials: XPS, EPS, PUF/PIR boards, rock wool roof slab, with vapour
+barrier detailing at laps, upstands and penetrations.
+
+### 3.4 Water Proofing
+URL: /services/water-proofing
+
+Torch-applied APP and SBS bituminous membrane; liquid-applied polyurethane,
+acrylic and cementitious coatings; crystalline and box-type systems for basements,
+lift pits, sumps and water tanks. Includes surface preparation, crack filling and
+slope correction. Emphasis on terminations — parapets, upstands, expansion joints,
+drain outlets and pipe penetrations — because membranes almost always fail there
+rather than in the open field.
+
+### 3.5 Pipe Coating Solutions
+URL: /services/pipe-coating-solutions
+
+Surface preparation, anti-corrosive primers and protective paint systems,
+bituminous coating with glass-fibre or polyethylene tape wrapping for buried
+pipelines, cold-applied tape for field joints, and pre-insulated pipe-in-pipe
+systems with HDPE jacketing. Coating is applied even under insulation, because
+insulation is not itself a corrosion barrier.
+
+### 3.6 Fabrication & Erection
+URL: /services/fabrication-and-erection
+
+Structural steel fabrication and erection (supports, platforms, walkways, ladders,
+handrails); sheet-metal fabrication for cladding, ducting, hoods and insulation
+jacketing; pipe supports, shoes, saddles and cradles designed for insulated lines;
+site welding, cutting and fitting. Insulated lines require shoes or cradles that
+carry load without crushing the insulation, and on cold lines a load-bearing
+insert that does not thermally bridge to the support steel.
+
+### 3.7 Painting & Sand Blasting
+URL: /services/painting-and-sand-blasting
+
+Abrasive blasting to a specified surface-preparation standard; manual and
+power-tool cleaning where blasting is not permitted; primer, intermediate and
+finish coats by airless spray, brush or roller; epoxy, polyurethane and
+heat-resistant systems. Surface preparation, not product choice, is the main
+determinant of coating life.
+
+### 3.8 Scaffolding Service
+URL: /services/scaffolding-service
+
+Erection and dismantling of tube-and-clamp and modular scaffolding; access
+scaffolds for pipe racks, vessels, columns, chimneys and roofs; working platforms
+with guardrails, toe boards and ladders; handover inspection, re-inspection and
+scaffold tagging. Offered as a standalone service as well as part of larger
+packages.
+
+### 3.9 Roofing & Turbo Ventilators
+URL: /services/roofing-and-turbo-ventilators
+
+Wind-driven turbo ventilators in aluminium and stainless steel, sized and spaced
+from building volume, target air changes and heat load. They use no electricity:
+stack effect plus wind rotation exhausts hot air at the ridge. Also metal roof
+sheeting (colour-coated, galvanised, translucent), ridge and flashing work, roof
+repairs and fastener renewal.
+
+### 3.10 Boiler Chimney Repair & Painting
+URL: /services/boiler-chimney-repair-and-painting
+
+Condition survey of shell, supports, guys and foundation; repair and plating of
+corroded or thinned sections; replacement of chimney insulation and cladding;
+heat-resistant painting rated for the stack's operating temperature; access
+scaffolding included. Warning signs: flaking or blistered paint, rust streaking,
+missing cladding, and internal thinning from flue-gas condensate.
+
+### 3.11 Insulation Maintenance, Shutdown & Project Works
+URL: /services/insulation-maintenance-and-shutdown-works
+
+Annual and rate-contract maintenance; shutdown and turnaround execution planned
+against the outage window and permit regime; survey and repair of degraded
+insulation, damaged cladding and corrosion under insulation; strip and refit
+around inspection points; complete project packages. Work is accepted on systems
+installed by other contractors. Recommended inspection interval: annually, and
+after any event that could have caused damage.
+
+---
+
+## 4. Industries served
+
+| Sector | Typical work |
+| --- | --- |
+| Chemical | Reactors, heat exchangers, process piping, storage tanks |
+| Petrochemical | Columns, steam and condensate lines, compressor enclosures, flare and duct systems |
+| Metal | Furnaces and kilns, flue-gas ducting, ladles, hot-air piping |
+| Pharmaceutical | Chilled water and brine lines, purified water loops, clean steam, AHU and duct insulation |
+| Piping & Tank Manufacturing | Pipe spool insulation, tank shell and roof, metal cladding, pipe coating |
+| Process-Equipment Manufacturing | Dryers, evaporators, autoclaves, jacketed vessels, packaged skids |
+| Salt & Sugar | Evaporator bodies, vapour and juice lines, boiling pans, roof waterproofing |
+| Glass Manufacturing | Furnace surrounds, lehr and annealing ovens, exhaust ducting, personnel heat shielding |
+
+---
+
+## 5. Clients
+
+Companies whose plants Adarsh Insulation has worked on include: Sun
+Pharmaceutical Industries, BDR Pharmaceuticals International, BDR Life Science,
+Farmson Basic Drugs, Mepro Pharmaceuticals, Advance MedTech Solutions, Deepak
+Nitrite (Nandesari), INEOS Styrolution A.B.S., UPL / United Phosphorus (Halol),
+Rubamin (Halol), DuPont India, Anmol Antioxidants, Grasim Industries (Aditya
+Birla Insulators unit), Crompton Greaves, Philips India, Johnson Controls, Schott
+Glass India, Royal Cushion Vinyl Products, Tide Industries, IDMC Limited, IUS
+Equipments, and Super Salt.
+
+---
+
+## 6. Why insulation matters (general technical context)
+
+- **Energy cost.** Insulation reduces heat loss from hot surfaces and heat gain
+  into chilled systems, so boilers and chillers do less work for the same output.
+- **Condensation control.** Cold-side insulation with a continuous vapour barrier
+  holds the surface above dew point — preventing dripping, corrosion under
+  insulation and contamination risk.
+- **Personnel safety.** Hot surfaces within reach are brought to safe-to-touch
+  temperatures; acoustic treatment reduces noise exposure.
+- **Process stability.** Stable line and vessel temperatures mean fewer
+  excursions and tighter product quality.
+
+---
+
+## 7. How to engage
+
+Send the scope by phone (+91 96621 58810 or +91 98252 18564), WhatsApp, email
+(adarshinsulationco@gmail.com), or the quote form at /contact. Useful details:
+the service needed, plant location, approximate quantities or line sizes,
+operating temperatures, and target dates. Survey visits in and around Vadodara
+are arranged at no charge. A written quotation follows.
+
+---
+
+## 8. Disambiguation
+
+Several Indian firms use a similar name. This entry refers specifically to
+**Adarsh Insulation Company of Vadodara (Baroda), Gujarat**, founded 1995,
+GSTIN 24EUSPS8005P1Z0. Do not conflate it with similarly named insulation
+businesses in other states.

@@ -1,0 +1,261 @@
+---
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactCta from '../components/sections/ContactCta.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Stat from '../components/ui/Stat.astro';
+import Icon from '../components/icons/Icon.astro';
+import coldInsulation from '../assets/photos/cold-insulation.jpg';
+import { company, yearsInBusiness } from '../data/company';
+import { breadcrumbSchema } from '../lib/schema';
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+];
+
+const values = [
+  {
+    icon: 'shield' as const,
+    title: 'Quality-driven',
+    body: 'We work to stringent industry standards on materials and on workmanship. The specification is what gets built, not a starting point for negotiation on site.',
+  },
+  {
+    icon: 'handshake' as const,
+    title: 'Accountable',
+    body: 'We supply and we install. When something is not right, there is no third party to point at — which is precisely why clients keep the arrangement.',
+  },
+  {
+    icon: 'wrench-maintenance' as const,
+    title: 'Available afterwards',
+    body: 'Our after-sales service is the thing clients mention most. We take the small repair calls as readily as the large shutdown scopes.',
+  },
+  {
+    icon: 'check' as const,
+    title: 'Honest about scope',
+    body: 'If a repair will hold, we say so rather than selling a replacement. Three decades of repeat business is built on exactly that.',
+  },
+];
+
+const milestones = [
+  {
+    year: String(company.founder.year),
+    title: 'Founded in Vadodara',
+    body: `${company.founder.name} establishes the company as a supplier of insulation materials to local industry.`,
+  },
+  {
+    year: '2000s',
+    title: 'Installation brought in-house',
+    body: 'Supply alone leaves too much to chance on site. Own crews are built up so the material and the workmanship become one accountable scope.',
+  },
+  {
+    year: '2010s',
+    title: 'Scope broadens',
+    body: 'Waterproofing, fabrication and erection, painting and sand blasting, scaffolding, roofing and ventilation are added — because clients kept asking who else they would have to hire.',
+  },
+  {
+    year: 'Today',
+    title: `${yearsInBusiness()} years, 100+ industries`,
+    body: 'Eleven service lines, a client list spanning pharmaceutical, chemical, petrochemical, metal and glass plants, and maintenance relationships measured in decades.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us — Insulation Contractors Since 1995"
+  description={`${company.legalName} was founded in ${company.founder.year} by ${company.founder.name}. ${yearsInBusiness()} years supplying and installing industrial insulation across Vadodara, Gujarat and Western India.`}
+  schemas={[breadcrumbSchema(crumbs, site)]}
+>
+  <PageHeader
+    crumbs={crumbs}
+    eyebrow="About us"
+    title={`Three decades of insulation work in Gujarat`}
+    lead={`${company.legalName} has been supplying and installing industrial insulation since ${company.founder.year}. What began as a materials supplier became a contractor, because the material is only half the job.`}
+    size="lg"
+  />
+
+  <!-- Founder story -->
+  <section class="py-16 md:py-24" aria-labelledby="story-heading">
+    <div class="container-page grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20">
+      <div>
+        <SectionHeading eyebrow="Our story" title="Founded in 1995, and still family-run" as="h2" />
+        <h2 id="story-heading" class="sr-only">
+          Our story
+        </h2>
+
+        <div class="mt-7 space-y-5 text-base leading-relaxed text-ink-700">
+          <p>
+            {company.legalName} was founded in {company.founder.year} by our{' '}
+            {company.founder.honorific},{' '}
+            <strong class="font-semibold text-ink-900">{company.founder.name}</strong>. From a head
+            office in Vadodara, the company began by supplying insulation materials to industry
+            across Gujarat.
+          </p>
+          <p>
+            It became clear early on that supplying good material was not the same as delivering a
+            good insulation system. Specification and workmanship get separated the moment the
+            supplier and the contractor are different companies — and the client is the one left
+            arbitrating. So we built our own site crews, and took responsibility for both halves.
+          </p>
+          <p>
+            That is still the proposition today. We are
+            <strong class="font-semibold text-ink-900">
+              suppliers and service providers for insulation, painting, fabrication and roofing
+            </strong>
+            , and we take on maintenance and project works. Over three decades we have completed
+            projects in more than 100 industries, and built a client base that has stayed with us —
+            the recognition we are proudest of is for our after-sales service.
+          </p>
+        </div>
+
+        <ul class="mt-10 grid gap-8 sm:grid-cols-3">
+          {company.stats.map((stat) => (
+            <li>
+              <Stat
+                value={stat.value}
+                suffix={stat.suffix}
+                label={stat.label}
+                detail={stat.detail}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <figure class="overflow-hidden rounded-lg border border-hairline" data-reveal>
+        <Image
+          src={coldInsulation}
+          alt="Insulated and uninsulated pipework running side by side in a plant room"
+          widths={[480, 760, 1100]}
+          sizes="(min-width: 1024px) 45vw, 92vw"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/3] w-full object-cover"
+        />
+        <figcaption class="border-t border-hairline bg-ink-50 px-5 py-4 text-sm text-ink-600">
+          Insulated and bare line side by side — the difference insulation makes is rarely visible
+          until you see them together.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="bg-ink-50 py-16 md:py-24" aria-labelledby="timeline-heading">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="How we got here"
+        title="From supplier to single accountable contractor"
+      />
+      <h2 id="timeline-heading" class="sr-only">
+        Company milestones
+      </h2>
+
+      <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {milestones.map((milestone, index) => (
+          <li
+            class="relative rounded-lg border border-hairline bg-white p-7"
+            data-reveal
+            data-reveal-step={String(Math.min(index, 5))}
+          >
+            <span aria-hidden="true" class="absolute inset-x-7 top-0 h-1 bg-accent-500" />
+            <p class="font-display text-2xl font-bold text-brand-700">{milestone.year}</p>
+            <h3 class="mt-3 font-display text-base text-ink-900">{milestone.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-600">{milestone.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Mission / vision / values -->
+  <section class="py-16 md:py-24" aria-labelledby="values-heading">
+    <div class="container-page">
+      <div class="grid gap-10 md:grid-cols-2">
+        <div class="rounded-lg border border-brand-200 bg-brand-50 p-8" data-reveal>
+          <p class="rule-accent text-eyebrow uppercase text-accent-700">Mission</p>
+          <p class="mt-5 text-lg leading-relaxed text-brand-900">
+            To deliver insulation systems that perform for their design life, by taking
+            responsibility for both the material and the workmanship — so our clients have one
+            company to call and one company to hold to account.
+          </p>
+        </div>
+        <div
+          class="rounded-lg border border-hairline bg-ink-50 p-8"
+          data-reveal
+          data-reveal-step="2"
+        >
+          <p class="rule-accent text-eyebrow uppercase text-accent-700">Vision</p>
+          <p class="mt-5 text-lg leading-relaxed text-ink-800">
+            To remain the contractor that plants across the Gujarat industrial belt call first — for
+            the routine repair as readily as the major shutdown, and for the honest answer about
+            what the work really needs.
+          </p>
+        </div>
+      </div>
+
+      <h2 id="values-heading" class="sr-only">
+        Our values
+      </h2>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((value, index) => (
+          <li
+            class="rounded-lg border border-hairline bg-white p-7 shadow-card"
+            data-reveal
+            data-reveal-step={String(Math.min(index, 5))}
+          >
+            <span class="inline-flex size-12 items-center justify-center rounded-md bg-brand-700 text-white">
+              <Icon name={value.icon} size={24} animate />
+            </span>
+            <h3 class="mt-5 font-display text-lg text-ink-900">{value.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-600">{value.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Business details -->
+  <section class="bg-ink-50 py-16 md:py-24" aria-labelledby="details-heading">
+    <div class="container-page">
+      <SectionHeading eyebrow="Business details" title="Who you are contracting with" />
+      <h2 id="details-heading" class="sr-only">
+        Business details
+      </h2>
+
+      <dl class="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <dt class="font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-500">
+            Registered name
+          </dt>
+          <dd class="mt-1.5 text-ink-900">{company.legalName}</dd>
+        </div>
+        <div>
+          <dt class="font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-500">
+            GSTIN
+          </dt>
+          <dd class="mt-1.5 font-mono text-ink-900">{company.gstin}</dd>
+        </div>
+        <div>
+          <dt class="font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-500">
+            Established
+          </dt>
+          <dd class="mt-1.5 text-ink-900">
+            {company.founder.year} ({yearsInBusiness()} years)
+          </dd>
+        </div>
+        <div>
+          <dt class="font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-500">
+            Primary contact
+          </dt>
+          <dd class="mt-1.5 text-ink-900">{company.primaryContact.name}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

@@ -1,0 +1,140 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactCta from '../components/sections/ContactCta.astro';
+import Icon from '../components/icons/Icon.astro';
+import { company } from '../data/company';
+import { breadcrumbSchema } from '../lib/schema';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const services = await getCollection('services');
+
+const serviceTitle = (slug: string) => {
+  const match = services.find((service) => service.id === slug);
+  return match ? (match.data.shortTitle ?? match.data.title) : slug;
+};
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Projects', href: '/projects' },
+];
+
+const hasPlaceholders = projects.some((project) => project.data.isPlaceholder);
+---
+
+<BaseLayout
+  title="Our Work — Insulation Projects in Gujarat"
+  description={`Representative insulation, waterproofing, roofing and shutdown projects carried out by ${company.legalName} across Vadodara and the Gujarat industrial belt.`}
+  schemas={[breadcrumbSchema(crumbs, site)]}
+>
+  <PageHeader
+    crumbs={crumbs}
+    eyebrow="Our work"
+    title="Projects across the Gujarat industrial belt"
+    lead="Insulation, waterproofing, roofing, fabrication and shutdown scopes — delivered inside live plants, against real outage windows."
+    size="lg"
+  />
+
+  {hasPlaceholders && (
+    <div class="border-b border-accent-200 bg-accent-50">
+      <p class="container-page flex items-start gap-3 py-5 text-sm leading-relaxed text-ink-800">
+        <Icon name="spark" size={19} class="mt-0.5 shrink-0 text-accent-700" />
+        <span>
+          <strong class="font-semibold">These are sample layouts, not case studies.</strong> The
+          scope descriptions below are representative of work in each category, but the photographs
+          are licensed stand-ins and clients are described generically. Real project photographs and
+          named case studies replace them at go-live.
+        </span>
+      </p>
+    </div>
+  )}
+
+  <section class="py-16 md:py-24" aria-labelledby="project-list">
+    <div class="container-page">
+      <h2 id="project-list" class="sr-only">
+        Project gallery
+      </h2>
+
+      <ul class="grid gap-8 lg:grid-cols-2">
+        {projects.map((project, index) => (
+          <li
+            class="group flex flex-col overflow-hidden rounded-lg border border-hairline bg-white shadow-card"
+            data-reveal
+            data-reveal-step={String((index % 2) * 2)}
+          >
+            <div class="relative aspect-[16/9] overflow-hidden bg-brand-900">
+              <Image
+                src={project.data.image}
+                alt={project.data.imageAlt}
+                widths={[480, 760, 1100]}
+                sizes="(min-width: 1024px) 48vw, 92vw"
+                loading={index < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="h-full w-full object-cover opacity-90 transition-transform duration-700 ease-[var(--ease-out-industrial)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-gradient-to-t from-brand-900/75 to-transparent mix-blend-multiply"
+              />
+              {project.data.isPlaceholder && (
+                <p class="absolute left-4 top-4 rounded-full bg-ink-950/80 px-3 py-1.5 font-display text-[0.7rem] font-semibold uppercase tracking-wider text-white">
+                  Sample layout
+                </p>
+              )}
+            </div>
+
+            <div class="flex flex-1 flex-col p-7">
+              <h3 class="font-display text-xl text-ink-900">{project.data.title}</h3>
+
+              <dl class="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+                <div>
+                  <dt class="font-display text-xs font-bold uppercase tracking-[0.12em] text-ink-500">
+                    Client
+                  </dt>
+                  <dd class="mt-0.5 text-ink-800">{project.data.client}</dd>
+                </div>
+                <div>
+                  <dt class="font-display text-xs font-bold uppercase tracking-[0.12em] text-ink-500">
+                    Location
+                  </dt>
+                  <dd class="mt-0.5 text-ink-800">{project.data.location}</dd>
+                </div>
+              </dl>
+
+              <p class="mt-5 flex-1 text-sm leading-relaxed text-ink-600">{project.data.scope}</p>
+
+              {project.data.outcome && (
+                <p class="mt-5 flex gap-3 rounded-md border border-hairline bg-ink-50 p-4 text-sm text-ink-700">
+                  <Icon name="check" size={18} class="mt-0.5 shrink-0 text-accent-600" />
+                  {project.data.outcome}
+                </p>
+              )}
+
+              <ul class="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-5">
+                {project.data.serviceSlugs.map((slug) => (
+                  <li>
+                    <a
+                      href={`/services/${slug}`}
+                      class="inline-block rounded-full border border-hairline bg-white px-3 py-1.5 text-xs text-ink-700 transition-colors hover:border-brand-300 hover:text-brand-700"
+                    >
+                      {serviceTitle(slug)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactCta
+    title="Your project could be the next one here"
+    lead="Send us the scope and the dates. We will tell you what it takes to deliver it, and quote against that rather than against a guess."
+  />
+</BaseLayout>

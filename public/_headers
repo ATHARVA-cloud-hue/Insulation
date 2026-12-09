@@ -1,0 +1,33 @@
+﻿# Cloudflare Pages header rules (also read by Netlify as a fallback).
+#
+# Copied verbatim into dist/ at build time, because anything in public/ is
+# published as-is. Keep this in step with netlify.toml and vercel.json.
+#
+# Cloudflare Pages build settings:
+#   Build command:         npm run build
+#   Build output directory: dist
+#   Environment variables:  SITE_URL, PUBLIC_FORM_ENDPOINT, PUBLIC_FORM_KEY
+#   NODE_VERSION:           22
+#
+# frame-src allows only the Google Maps embed on /contact. If you add any other
+# third-party script or embed, add its origin here or the browser blocks it.
+
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://www.google.com https://maps.google.com; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+
+# Fingerprinted assets never change under the same name.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML is revalidated on every request so content edits appear immediately.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

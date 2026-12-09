@@ -1,0 +1,98 @@
+---
+/**
+ * The site's one button. Renders an `<a>` when given `href`, otherwise a
+ * `<button>` — so a link is always a link and a control is always a control.
+ *
+ * Contrast: `primary` is white on accent-700 (5.7:1) and `solid` is white on
+ * brand-700, both comfortably past WCAG AA. Accent-500 is never used behind
+ * small text because it only reaches 3.2:1 on white.
+ */
+import type { IconKey } from '../../data/icon-keys';
+import Icon from '../icons/Icon.astro';
+
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  variant?: 'primary' | 'solid' | 'outline' | 'ghost' | 'inverse';
+  size?: 'sm' | 'md' | 'lg';
+  icon?: IconKey;
+  iconPosition?: 'start' | 'end';
+  class?: string;
+  /** For external links and `tel:`/`mailto:` targets. */
+  rel?: string;
+  target?: string;
+  'aria-label'?: string;
+  'data-analytics'?: string;
+  full?: boolean;
+  disabled?: boolean;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  icon,
+  iconPosition = 'end',
+  class: className = '',
+  full = false,
+  disabled = false,
+  ...rest
+} = Astro.props;
+
+const base =
+  'group relative inline-flex items-center justify-center gap-2 font-display font-semibold ' +
+  'tracking-tight rounded-md transition-[background-color,color,box-shadow,transform] duration-200 ' +
+  'ease-[var(--ease-out-industrial)] active:translate-y-px disabled:opacity-55 ' +
+  'disabled:pointer-events-none';
+
+const variants: Record<string, string> = {
+  // Safety orange, dark enough for white text to pass AA.
+  primary: 'bg-accent-700 text-white hover:bg-accent-800 shadow-card hover:shadow-card-hover',
+  solid: 'bg-brand-700 text-white hover:bg-brand-800 shadow-card hover:shadow-card-hover',
+  outline: 'border-2 border-brand-700 text-brand-700 hover:bg-brand-700 hover:text-white',
+  ghost: 'text-brand-700 hover:bg-brand-50',
+  inverse: 'bg-white text-brand-800 hover:bg-brand-50 shadow-card',
+};
+
+const sizes: Record<string, string> = {
+  // min-h keeps every tap target at or above the 44px comfortable minimum.
+  sm: 'text-sm px-4 py-2 min-h-[2.5rem]',
+  md: 'text-base px-5 py-3 min-h-[2.875rem]',
+  lg: 'text-base md:text-lg px-7 py-4 min-h-[3.25rem]',
+};
+
+const classes = [base, variants[variant], sizes[size], full ? 'w-full' : '', className].join(' ');
+
+const iconSize = size === 'lg' ? 20 : 18;
+---
+
+{href ? (
+  <a href={href} class={classes} {...rest}>
+    {icon && iconPosition === 'start' && <Icon name={icon} size={iconSize} />}
+    <span>
+      <slot />
+    </span>
+    {icon && iconPosition === 'end' && (
+      <Icon
+        name={icon}
+        size={iconSize}
+        class="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+      />
+    )}
+  </a>
+) : (
+  <button type={type} class={classes} disabled={disabled} {...rest}>
+    {icon && iconPosition === 'start' && <Icon name={icon} size={iconSize} />}
+    <span>
+      <slot />
+    </span>
+    {icon && iconPosition === 'end' && (
+      <Icon
+        name={icon}
+        size={iconSize}
+        class="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+      />
+    )}
+  </button>
+)}

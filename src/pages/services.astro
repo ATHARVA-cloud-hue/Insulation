@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactCta from '../components/sections/ContactCta.astro';
+import ServiceCard from '../components/ui/ServiceCard.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Icon from '../components/icons/Icon.astro';
+import { company } from '../data/company';
+import { materialCategories } from '../data/brands';
+import { breadcrumbSchema } from '../lib/schema';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+];
+---
+
+<BaseLayout
+  title="Industrial Insulation Services in Vadodara"
+  description={`All eleven services ${company.legalName} supplies and installs: thermal and acoustic insulation, waterproofing, pipe coating, fabrication, painting, scaffolding, roofing and shutdown maintenance across Gujarat.`}
+  schemas={[breadcrumbSchema(crumbs, site)]}
+>
+  <PageHeader
+    crumbs={crumbs}
+    eyebrow="Services"
+    title="Everything we supply, we also install"
+    lead={`Eleven service lines carried out by our own crews across ${company.serviceArea.primary} and the ${company.serviceArea.macro}. Most jobs touch more than one of them — which is exactly why having a single contractor matters.`}
+    size="lg"
+  />
+
+  <section class="py-16 md:py-24" aria-labelledby="all-services">
+    <div class="container-page">
+      <h2 id="all-services" class="sr-only">
+        All services
+      </h2>
+
+      <ul class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {services.map((service, index) => (
+          <li class="contents">
+            <ServiceCard
+              title={service.data.shortTitle ?? service.data.title}
+              summary={service.data.summary}
+              href={`/services/${service.id}`}
+              icon={service.data.icon}
+              image={service.data.image}
+              imageAlt={service.data.imageAlt}
+              index={String(index + 1).padStart(2, '0')}
+              eager={index < 3}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-ink-50 py-16 md:py-24" aria-labelledby="materials-heading">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <SectionHeading
+          eyebrow="Materials"
+          title="We are not tied to one manufacturer"
+          lead="Material choice follows the duty — operating temperature, whether the service is hot or cold, the environment and the finish you need. We stock across all the major brands and specify against the job rather than against what happens to be on the shelf."
+        />
+        <h2 id="materials-heading" class="sr-only">
+          Materials we supply
+        </h2>
+      </div>
+
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {materialCategories.map((material, index) => (
+          <li
+            class="flex items-center gap-3 rounded-md border border-hairline bg-white px-5 py-3.5"
+            data-reveal
+            data-reveal-step={String(index % 4)}
+          >
+            <Icon name="check" size={18} class="shrink-0 text-accent-600" />
+            <span class="text-sm text-ink-800">{material}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactCta
+    title="Not sure which service you need?"
+    lead="Describe the problem — a line that sweats, a roof that leaks, a stack that needs painting — and we will tell you what the work actually involves before you commit to anything."
+  />
+</BaseLayout>

@@ -1,0 +1,17 @@
+# robots.txt — Adarsh Insulation Company
+# https://www.adarshinsulation.com
+#
+# This is a public marketing site. Everything on it is meant to be found,
+# indexed and quoted, by search engines and AI answer engines alike.
+
+User-agent: *
+Allow: /
+
+# The confirmation page is a dead end with no content of its own.
+Disallow: /thank-you
+
+# Structured summaries written specifically for AI answer engines:
+#   /llms.txt       concise entity facts
+#   /llms-full.txt  full service and company detail
+
+Sitemap: https://www.adarshinsulation.com/sitemap-index.xml

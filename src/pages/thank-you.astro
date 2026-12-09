@@ -1,0 +1,65 @@
+---
+/**
+ * Fallback confirmation page.
+ *
+ * The quote form normally submits in the background and shows an inline
+ * confirmation, so most visitors never arrive here. This page exists for the
+ * no-JavaScript path, where the browser performs a real form POST and the form
+ * provider redirects on success.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/icons/Icon.astro';
+import { OPENING_HOURS, PHONES, company, telHref } from '../data/company';
+---
+
+<BaseLayout
+  title="Thank you — we have your enquiry"
+  description="Your enquiry has been received. We will respond during office hours."
+  noindex
+>
+  <section class="relative overflow-hidden bg-brand-900 text-white">
+    <div aria-hidden="true" class="blueprint-grid-dark absolute inset-0 opacity-60"></div>
+    <div aria-hidden="true" class="hazard-stripes absolute inset-x-0 bottom-0 h-1"></div>
+
+    <div class="container-page relative py-20 md:py-28">
+      <span class="inline-flex size-16 items-center justify-center rounded-full bg-accent-600 text-white">
+        <Icon name="check" size={32} />
+      </span>
+      <h1 class="mt-7 text-display text-white">Thank you — we have your enquiry</h1>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-brand-100 md:text-lg">
+        We will come back to you during office hours ({OPENING_HOURS.display}). If it is urgent,
+        call us directly — that is always the fastest route.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button
+          href={telHref(PHONES[0])}
+          variant="primary"
+          size="lg"
+          icon="phone"
+          iconPosition="start"
+        >
+          Call {PHONES[0].display}
+        </Button>
+        <Button
+          href={company.whatsapp.prefilled}
+          variant="inverse"
+          size="lg"
+          icon="whatsapp"
+          iconPosition="start"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </Button>
+      </div>
+
+      <p class="mt-10">
+        <a href="/" class="text-brand-200 underline underline-offset-4 hover:text-white">
+          Back to the home page
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

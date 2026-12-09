@@ -1,0 +1,345 @@
+---
+import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import ContactCta from '../components/sections/ContactCta.astro';
+import FaqAccordion from '../components/sections/FaqAccordion.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ServiceCard from '../components/ui/ServiceCard.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/icons/Icon.astro';
+
+import mineralWool from '../assets/photos/mineral-wool.jpg';
+import { brands, materialCategories } from '../data/brands';
+import { clients } from '../data/clients';
+import { company, yearsInBusiness } from '../data/company';
+import { faqs } from '../data/faqs';
+import { industries, insulationBenefits } from '../data/industries';
+import { entitySentence } from '../lib/seo';
+import { HERO_IMAGE, HERO_SIZES, HERO_WIDTHS } from '../lib/hero-image';
+import { faqSchema, localBusinessSchema, websiteSchema } from '../lib/schema';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+
+// Preload the hero photograph, which is the LCP element. Built from the same
+// constants Hero.astro renders with, so the preloaded candidate is exactly the
+// one the <img> resolves to rather than a second, larger copy.
+const heroRendered = await getImage({
+  src: HERO_IMAGE,
+  widths: [...HERO_WIDTHS],
+  sizes: HERO_SIZES,
+});
+const heroPreload = {
+  src: heroRendered.src,
+  srcset: heroRendered.srcSet.attribute,
+  sizes: HERO_SIZES,
+};
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL('/', site).href;
+const homeFaqs = faqs.slice(0, 6);
+
+const schemas = [localBusinessSchema(site), websiteSchema(site), faqSchema(homeFaqs, pageUrl)];
+
+const differentiators = [
+  {
+    icon: 'handshake' as const,
+    title: 'Supply and installation in one contract',
+    body: 'We stock materials from every major manufacturer and fit them with our own crews. No gap between what was specified and what ends up on your plant, and nobody to blame but us.',
+  },
+  {
+    icon: 'shield' as const,
+    title: `Operating continuously since ${company.founder.year}`,
+    body: `Founded by our ${company.founder.honorific}, ${company.founder.name}, and running for ${yearsInBusiness()} years. Projects completed in more than 100 industries across Gujarat.`,
+  },
+  {
+    icon: 'wrench-maintenance' as const,
+    title: 'After-sales service that answers the phone',
+    body: 'We take on maintenance contracts and repair work — including on systems we did not install. It is the main reason our clients have stayed with us for decades.',
+  },
+  {
+    icon: 'check' as const,
+    title: 'Eleven service lines, one site team',
+    body: 'Insulation, waterproofing, fabrication, painting, scaffolding and roofing. A job that touches four trades still means one contractor, one permit holder and one programme.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${company.legalName} | Insulation Supply & Installation, Vadodara`}
+  rawTitle
+  description={`${company.legalName} supplies and installs industrial insulation in Vadodara, Gujarat. Thermal, acoustic, waterproofing, fabrication, painting, scaffolding and roofing — one accountable partner since ${company.founder.year}.`}
+  schemas={schemas}
+  preloadImage={heroPreload}
+>
+  <Hero />
+
+  <!-- ==================== SERVICES ==================== -->
+  <section class="relative py-20 md:py-28" aria-labelledby="services-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <SectionHeading
+          index="01"
+          eyebrow="What we do"
+          title="Eleven service lines, delivered by one contractor"
+          lead="Every one of these is work our own crews carry out. We supply the material for all of them, and we install what we supply."
+        />
+        <Button href="/services" variant="outline" size="md" icon="arrow-right" class="shrink-0">
+          All services
+        </Button>
+      </div>
+
+      <h2 id="services-heading" class="sr-only">
+        Our services
+      </h2>
+
+      {/* Every card image here is lazy. The grid sits below the hero, and on a
+          phone it is well below the fold — eager-loading any of it would make
+          it compete with the hero photograph for bandwidth and push out LCP. */}
+      <ul class="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {services.map((service, index) => (
+          <li class="contents">
+            <ServiceCard
+              title={service.data.shortTitle ?? service.data.title}
+              summary={service.data.summary}
+              href={`/services/${service.id}`}
+              icon={service.data.icon}
+              image={service.data.image}
+              imageAlt={service.data.imageAlt}
+              index={String(index + 1).padStart(2, '0')}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== WHY ADARSH ==================== -->
+  <section class="relative overflow-hidden bg-ink-50 py-20 md:py-28" aria-labelledby="why-heading">
+    <div aria-hidden="true" class="blueprint-grid absolute inset-0 opacity-40"></div>
+
+    <div class="container-page relative">
+      <SectionHeading
+        index="02"
+        eyebrow="Why Adarsh"
+        title="A single accountable partner, not a chain of suppliers"
+        lead="Most insulation problems on a plant are not material problems. They are handover problems — between the supplier and the contractor, or between one trade and the next. We removed the handovers."
+        as="h2"
+      />
+      <h2 id="why-heading" class="sr-only">
+        Why choose Adarsh Insulation
+      </h2>
+
+      <ul class="mt-14 grid gap-6 md:grid-cols-2">
+        {differentiators.map((item, index) => (
+          <li
+            class="flex gap-5 rounded-lg border border-hairline bg-white p-7 shadow-card"
+            data-reveal
+            data-reveal-step={String(Math.min(index, 5))}
+          >
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-md bg-brand-700 text-white">
+              <Icon name={item.icon} size={24} animate />
+            </span>
+            <div>
+              <h3 class="font-display text-lg text-ink-900">{item.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-600">{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== INDUSTRIES ==================== -->
+  <section class="py-20 md:py-28" aria-labelledby="industries-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <SectionHeading
+          index="03"
+          eyebrow="Industries served"
+          title="Eight sectors, one set of standards"
+          lead="Different plants, different hazards, different rules — but the same requirement: insulation that performs and a contractor who finishes on schedule."
+        />
+        <Button href="/industries" variant="outline" size="md" icon="arrow-right" class="shrink-0">
+          Explore industries
+        </Button>
+      </div>
+      <h2 id="industries-heading" class="sr-only">
+        Industries we serve
+      </h2>
+
+      <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {industries.map((industry, index) => (
+          <li
+            class="group rounded-lg border border-hairline bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-card-hover motion-reduce:hover:translate-y-0"
+            data-reveal
+            data-reveal-step={String(index % 4)}
+          >
+            <span class="inline-flex size-11 items-center justify-center rounded-md bg-brand-50 text-brand-700 transition-colors group-hover:bg-accent-500 group-hover:text-white">
+              <Icon name={industry.icon} size={24} animate />
+            </span>
+            <h3 class="mt-4 font-display text-base text-ink-900">{industry.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-600">{industry.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== BENEFITS ==================== -->
+  <section
+    class="relative overflow-hidden bg-brand-900 py-20 text-white md:py-28"
+    aria-labelledby="benefits-heading"
+  >
+    <div aria-hidden="true" class="blueprint-grid-dark absolute inset-0 opacity-60"></div>
+
+    <div class="container-page relative grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div>
+        <SectionHeading
+          index="04"
+          eyebrow="Why insulate"
+          title="What properly specified insulation actually buys you"
+          lead="Insulation is one of the few plant investments that pays back in fuel, in safety and in product quality at the same time."
+          tone="dark"
+        />
+        <h2 id="benefits-heading" class="sr-only">
+          Benefits of industrial insulation
+        </h2>
+
+        <div class="mt-10 overflow-hidden rounded-lg" data-reveal>
+          <Image
+            src={mineralWool}
+            alt="Close-up of a glass wool insulation slab showing its fibre structure"
+            widths={[480, 760, 1100]}
+            sizes="(min-width: 1024px) 40vw, 92vw"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[16/9] w-full object-cover opacity-90"
+          />
+        </div>
+      </div>
+
+      <ul class="grid gap-5 sm:grid-cols-2">
+        {insulationBenefits.map((benefit, index) => (
+          <li
+            class="rounded-lg border border-white/15 bg-brand-800/50 p-6"
+            data-reveal
+            data-reveal-step={String(Math.min(index, 5))}
+          >
+            <span class="inline-flex size-11 items-center justify-center rounded-md bg-accent-700 text-white">
+              <Icon name={benefit.icon} size={23} animate />
+            </span>
+            <h3 class="mt-4 font-display text-lg text-white">{benefit.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-brand-200">{benefit.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== BRANDS SUPPLIED ==================== -->
+  <section class="py-20 md:py-28" aria-labelledby="brands-heading">
+    <div class="container-page">
+      <SectionHeading
+        index="05"
+        eyebrow="Materials we supply"
+        title="All major brands, stocked and fitted"
+        lead="We are not tied to one manufacturer. We specify what the duty needs and supply it — then install it ourselves."
+      />
+      <h2 id="brands-heading" class="sr-only">
+        Brands and materials we supply
+      </h2>
+
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {brands.map((brand, index) => (
+          <li
+            class="flex flex-col justify-between rounded-lg border border-hairline bg-ink-50 p-6 transition-colors hover:border-brand-200 hover:bg-white"
+            data-reveal
+            data-reveal-step={String(Math.min(index, 5))}
+          >
+            <p class="font-display text-lg font-bold tracking-tight text-ink-800">{brand.name}</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink-600">{brand.materials}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-6 text-xs leading-relaxed text-ink-500">
+        Brand names are shown as text only. Each is the trademark of its owner and appears here
+        solely to describe the products we supply — no manufacturer logo is reproduced on this site.
+      </p>
+
+      <div class="mt-10 rounded-lg border border-hairline bg-white p-7" data-reveal>
+        <p class="font-display text-sm font-semibold uppercase tracking-[0.14em] text-ink-800">
+          Materials stocked
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {materialCategories.map((material) => (
+            <li class="rounded-full border border-hairline bg-ink-50 px-3.5 py-1.5 text-sm text-ink-700">
+              {material}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLIENTS ==================== -->
+  <section class="bg-ink-50 py-20 md:py-28" aria-labelledby="clients-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <SectionHeading
+          index="06"
+          eyebrow="Trusted by"
+          title="Plants that have brought us back"
+          lead="A selection of the companies whose sites we have worked on. Many have used us across multiple shutdowns and multiple years."
+        />
+        <Button href="/clients" variant="outline" size="md" icon="arrow-right" class="shrink-0">
+          Full client list
+        </Button>
+      </div>
+      <h2 id="clients-heading" class="sr-only">
+        Our clients
+      </h2>
+
+      <ul class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {clients.slice(0, 12).map((client, index) => (
+          <li
+            class="flex items-center gap-3 rounded-md border border-hairline bg-white px-5 py-4"
+            data-reveal
+            data-reveal-step={String(index % 4)}
+          >
+            <span aria-hidden="true" class="h-8 w-1 shrink-0 rounded-full bg-accent-500" />
+            <span>
+              <span class="block font-display text-sm font-semibold text-ink-900">
+                {client.name}
+              </span>
+              {client.note && <span class="block text-xs text-ink-500">{client.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ==================== -->
+  <section class="py-20 md:py-28" aria-labelledby="faq-heading">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <div>
+        <SectionHeading index="07" eyebrow="Questions" title="Straight answers" />
+        <h2 id="faq-heading" class="sr-only">
+          Frequently asked questions
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-ink-600">{entitySentence()}</p>
+        <Button href="/faq" variant="ghost" size="md" icon="arrow-right" class="mt-6 -ml-4">
+          All questions
+        </Button>
+      </div>
+
+      <FaqAccordion faqs={homeFaqs} openFirst />
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

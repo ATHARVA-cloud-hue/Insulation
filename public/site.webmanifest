@@ -1,0 +1,24 @@
+{
+  "name": "Adarsh Insulation Company",
+  "short_name": "Adarsh Insulation",
+  "description": "Industrial insulation supply and installation in Vadodara, Gujarat. Thermal, acoustic, waterproofing, fabrication, painting and roofing since 1995.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#06387f",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

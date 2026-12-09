@@ -1,0 +1,47 @@
+---
+/**
+ * The masthead for every page other than the home page: breadcrumb trail,
+ * eyebrow, H1 and a lead paragraph, on the brand field.
+ *
+ * Keeping this in one component means the H1 is guaranteed to be present,
+ * unique and first in the heading order on every page that uses it.
+ */
+import type { Crumb } from '../../lib/schema';
+import Breadcrumbs from '../ui/Breadcrumbs.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs: readonly Crumb[];
+  /** Compact variant for utility pages. */
+  size?: 'md' | 'lg';
+}
+
+const { eyebrow, title, lead, crumbs, size = 'md' } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-brand-900 text-white">
+  <div aria-hidden="true" class="blueprint-grid-dark absolute inset-0 opacity-60"></div>
+  <div aria-hidden="true" class="hazard-stripes absolute inset-x-0 bottom-0 h-1"></div>
+
+  <div
+    class:list={['container-page relative', size === 'lg' ? 'py-16 md:py-24' : 'py-12 md:py-18']}
+  >
+    <Breadcrumbs crumbs={crumbs} tone="dark" />
+
+    <div class="mt-8 max-w-3xl">
+      {eyebrow && (
+        <p class="flex items-center gap-3 text-eyebrow uppercase text-accent-400">
+          <span aria-hidden="true" class="h-px w-8 bg-accent-500" />
+          {eyebrow}
+        </p>
+      )}
+      <h1 class:list={['mt-5 text-white', size === 'lg' ? 'text-display-lg' : 'text-display']}>
+        {title}
+      </h1>
+      {lead && <p class="mt-6 text-base leading-relaxed text-brand-100 md:text-lg">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

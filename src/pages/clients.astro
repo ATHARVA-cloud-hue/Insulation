@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactCta from '../components/sections/ContactCta.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Icon from '../components/icons/Icon.astro';
+import { clients, clientsBySector, testimonials } from '../data/clients';
+import { company, yearsInBusiness } from '../data/company';
+import { breadcrumbSchema } from '../lib/schema';
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Clients', href: '/clients' },
+];
+const groups = clientsBySector();
+---
+
+<BaseLayout
+  title="Our Clients — Plants We Have Worked On"
+  description={`Companies whose plants ${company.legalName} has supplied and installed insulation for, across pharmaceutical, chemical, petrochemical, metal, glass and process-equipment sectors in Gujarat.`}
+  schemas={[breadcrumbSchema(crumbs, site)]}
+>
+  <PageHeader
+    crumbs={crumbs}
+    eyebrow="Clients"
+    title="Plants that have brought us back"
+    lead={`Over ${yearsInBusiness()} years we have completed work in more than 100 industries. These are companies whose sites we have worked on — many of them repeatedly, across multiple shutdowns and multiple years.`}
+    size="lg"
+  />
+
+  <section class="py-16 md:py-24" aria-labelledby="client-list">
+    <div class="container-page">
+      <h2 id="client-list" class="sr-only">
+        Client list by sector
+      </h2>
+
+      <div class="space-y-14">
+        {groups.map((group) => (
+          <div>
+            <div class="flex items-baseline gap-4">
+              <h3 class="font-display text-xl text-ink-900">{group.sector}</h3>
+              <span aria-hidden="true" class="h-px flex-1 bg-hairline" />
+              <span class="font-display text-sm text-ink-400">
+                {String(group.items.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((client, index) => (
+                <li
+                  class="flex items-start gap-3 rounded-md border border-hairline bg-white px-5 py-4 transition-colors hover:border-brand-200"
+                  data-reveal
+                  data-reveal-step={String(index % 3)}
+                >
+                  <span
+                    aria-hidden="true"
+                    class="mt-0.5 h-8 w-1 shrink-0 rounded-full bg-accent-500"
+                  />
+                  <span>
+                    <span class="block font-display text-sm font-semibold text-ink-900">
+                      {client.name}
+                    </span>
+                    {client.note && <span class="block text-xs text-ink-500">{client.note}</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-14 flex gap-3 rounded-lg border border-hairline bg-ink-50 p-6 text-sm leading-relaxed text-ink-600">
+        <Icon name="shield" size={19} class="mt-0.5 shrink-0 text-brand-600" />
+        <span>
+          Client names are listed as plain text. We do not reproduce any client's logo or branding
+          on this site — those marks belong to them, not to us. {clients.length} companies are named
+          here; the full record across three decades is considerably longer.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  {testimonials.length > 0 && (
+    <section class="bg-ink-50 py-16 md:py-24" aria-labelledby="testimonials-heading">
+      <div class="container-page">
+        <SectionHeading eyebrow="In their words" title="What clients say" />
+        <h2 id="testimonials-heading" class="sr-only">
+          Client testimonials
+        </h2>
+
+        <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <li class="flex flex-col rounded-lg border border-hairline bg-white p-7" data-reveal>
+              <Icon name="quote" size={28} class="text-accent-500" />
+              <blockquote class="mt-5 flex-1 text-sm leading-relaxed text-ink-700">
+                {testimonial.quote}
+              </blockquote>
+              <footer class="mt-6 border-t border-hairline pt-4">
+                <p class="font-display text-sm font-semibold text-ink-900">{testimonial.author}</p>
+                <p class="text-xs text-ink-500">
+                  {testimonial.role}, {testimonial.company}
+                </p>
+              </footer>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <ContactCta
+    title="Join the list"
+    lead="Whether it is a single line that needs re-lagging or a full shutdown scope, start with a conversation. We will tell you honestly what the work involves."
+  />
+</BaseLayout>

@@ -1,0 +1,59 @@
+---
+/**
+ * FAQ list built on native `<details>` / `<summary>`.
+ *
+ * Zero JavaScript, keyboard-operable for free, searchable in-page by the
+ * browser, and — importantly for answer engines — the answer text is present
+ * in the HTML whether or not the item is open.
+ */
+import Icon from '../icons/Icon.astro';
+
+interface Props {
+  faqs: readonly { question: string; answer: string }[];
+  /** Open the first item, to show the pattern without a click. */
+  openFirst?: boolean;
+  class?: string;
+}
+
+const { faqs, openFirst = false, class: className = '' } = Astro.props;
+---
+
+<div class:list={['divide-y divide-hairline border-y border-hairline', className]}>
+  {faqs.map((faq, index) => (
+    <details class="group" open={openFirst && index === 0}>
+      <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden">
+        <h3 class="font-display text-base font-semibold text-ink-900 transition-colors group-hover:text-brand-700 md:text-lg">
+          {faq.question}
+        </h3>
+        <span
+          aria-hidden="true"
+          class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-hairline text-brand-700 transition-[transform,background-color,color] duration-300 group-hover:border-accent-500 group-open:rotate-45 group-open:bg-accent-500 group-open:text-white motion-reduce:transition-none"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          >
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+        </span>
+      </summary>
+      <div class="pb-6 pr-12">
+        <p class="text-sm leading-relaxed text-ink-600 md:text-base">{faq.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+{faqs.length === 0 && (
+  <p class="flex items-center gap-2 py-6 text-sm text-ink-500">
+    <Icon name="quote" size={18} />
+    No questions listed yet.
+  </p>
+)}

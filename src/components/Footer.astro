@@ -1,0 +1,165 @@
+---
+/**
+ * Site footer. Carries the full NAP (name, address, phone) block that local
+ * search relies on, the GST number, both office addresses, opening hours and
+ * the image-credit link that satisfies the CC BY / CC BY-SA attribution terms.
+ */
+import {
+  ADDRESSES,
+  OPENING_HOURS,
+  PHONES,
+  company,
+  mailtoHref,
+  telHref,
+  yearsInBusiness,
+} from '../data/company';
+import { footerGroups, mainNav } from '../data/nav';
+import Icon from './icons/Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden bg-brand-900 text-brand-100">
+  <div aria-hidden="true" class="blueprint-grid-dark absolute inset-0 opacity-60"></div>
+  <div aria-hidden="true" class="hazard-stripes absolute inset-x-0 top-0 h-1.5 opacity-90"></div>
+
+  <div class="container-page relative py-16 md:py-20">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <!-- Identity + positioning -->
+      <div>
+        <p class="font-display text-xl font-bold text-white">{company.legalName}</p>
+        <p class="mt-1 font-display text-sm uppercase tracking-[0.18em] text-accent-400">
+          {company.tagline}
+        </p>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-brand-200">{company.positioning}</p>
+        <p class="mt-5 text-sm text-brand-200">
+          Serving {company.serviceArea.primary} and the {company.serviceArea.macro} since{' '}
+          <span class="font-semibold text-white">{company.founder.year}</span> — {yearsInBusiness()}{' '}
+          years and more than 100 industries.
+        </p>
+      </div>
+
+      <!-- Navigation columns -->
+      {footerGroups.map((group) => (
+        <nav aria-label={group}>
+          <p class="font-display text-sm font-bold uppercase tracking-[0.14em] text-white">
+            {group}
+          </p>
+          <ul class="mt-4 space-y-2.5">
+            {mainNav
+              .filter((item) => item.group === group)
+              .map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="text-sm text-brand-200 underline-offset-4 transition-colors hover:text-white hover:underline"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </nav>
+      ))}
+
+      <!-- Contact block (NAP) -->
+      <div>
+        <p class="font-display text-sm font-bold uppercase tracking-[0.14em] text-white">Contact</p>
+        <ul class="mt-4 space-y-4 text-sm">
+          {PHONES.map((phone) => (
+            <li class="flex items-start gap-3">
+              <Icon name="phone" size={18} class="mt-0.5 shrink-0 text-accent-400" />
+              <span>
+                <a
+                  href={telHref(phone)}
+                  class="font-semibold text-white underline-offset-4 hover:underline"
+                >
+                  {phone.display}
+                </a>
+                <span class="block text-xs text-brand-300">{phone.label}</span>
+              </span>
+            </li>
+          ))}
+          <li class="flex items-start gap-3">
+            <Icon name="mail" size={18} class="mt-0.5 shrink-0 text-accent-400" />
+            <a
+              href={mailtoHref('Insulation enquiry')}
+              class="break-all text-white underline-offset-4 hover:underline"
+            >
+              {company.email}
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="clock" size={18} class="mt-0.5 shrink-0 text-accent-400" />
+            <span class="text-brand-200">
+              {OPENING_HOURS.display}
+              <br />
+              Closed Sunday
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Addresses -->
+    <div class="mt-14 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-2">
+      {ADDRESSES.map((address) => (
+        <address class="not-italic">
+          <p class="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-accent-400">
+            <Icon name="pin" size={16} />
+            {address.label}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-brand-200">
+            {address.lines.map((line) => (
+              <span class="block">{line}</span>
+            ))}
+            <span class="block">
+              {address.locality} – {address.postalCode}
+            </span>
+            <span class="block">
+              {address.region}, {address.country}
+            </span>
+          </p>
+          <a
+            href={address.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline-offset-4 hover:underline"
+          >
+            View on Google Maps
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </address>
+      ))}
+    </div>
+
+    <!-- Legal bar -->
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-brand-300 md:flex-row md:items-center md:justify-between">
+      <p>
+        © {year} {company.legalName}. All rights reserved.
+        <span class="mx-2 hidden text-brand-500 md:inline">·</span>
+        <span class="block md:inline">
+          GSTIN: <span class="font-mono text-brand-200">{company.gstin}</span>
+        </span>
+      </p>
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href="/faq" class="underline-offset-4 hover:text-white hover:underline">
+          FAQ
+        </a>
+        <a href="/contact" class="underline-offset-4 hover:text-white hover:underline">
+          Contact
+        </a>
+        <a href="/sitemap-index.xml" class="underline-offset-4 hover:text-white hover:underline">
+          Sitemap
+        </a>
+      </p>
+    </div>
+
+    <p class="mt-6 text-xs leading-relaxed text-brand-400">
+      Photographs on this site are licensed stand-ins pending our own site photography; author and
+      licence details are recorded in the repository at
+      <span class="font-mono">src/assets/CREDITS.md</span>. Material brand names are the trademarks
+      of their respective owners and are used here only to describe the products we supply.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,77 @@
+﻿# Netlify deployment configuration - Adarsh Insulation Company
+#
+# The site is fully static: Netlify runs `npm run build` and serves `dist/`.
+# No adapter, no serverless functions, no runtime secrets.
+#
+# Before the first deploy, set these in Site settings > Environment variables:
+#   SITE_URL             https://www.adarshinsulation.com   (the real domain)
+#   PUBLIC_FORM_ENDPOINT https://api.web3forms.com/submit
+#   PUBLIC_FORM_KEY      <the Web3Forms access key>
+# See GO-LIVE-CHECKLIST.md.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# ---------------------------------------------------------------------------
+# Security headers
+#
+# The Content-Security-Policy is deliberately strict and needs no
+# 'unsafe-inline': the build emits every script and every stylesheet as a
+# separate same-origin file, and the scroll-reveal stagger uses data attributes
+# instead of inline `style`. If you add a third-party script (analytics, a chat
+# widget, another embed) you MUST add its origin here, or the browser will
+# block it silently.
+#
+#   frame-src                 the Google Maps embed on /contact. Nothing else
+#                             may be framed.
+#   connect-src / form-action api.web3forms.com is the quote-form endpoint.
+#                             Change both if you switch form handlers.
+#   img-src data:             the inline SVG favicon and the few data URIs
+#                             Astro emits for very small assets.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://www.google.com https://maps.google.com; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Frame-Options = "DENY"
+
+# Fingerprinted build output - safe to cache forever.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML must always be revalidated so content edits go live immediately.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ---------------------------------------------------------------------------
+# URLs
+#
+# `trailingSlash: 'never'` + `build.format: 'file'` means pages are written as
+# about.html and served at /about. Netlify's "Pretty URLs" post-processing does
+# that redirect for you and is on by default - leave it on. The only rule worth
+# stating explicitly is the home page, so /index.html never competes with / in
+# the search index.
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true

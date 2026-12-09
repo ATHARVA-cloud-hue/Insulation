@@ -1,0 +1,66 @@
+---
+/**
+ * Sticky bottom action bar for small screens: Call, WhatsApp, Quote.
+ *
+ * Industrial buyers overwhelmingly reach for the phone, so the call target is
+ * never more than a thumb-move away. The bar's height is reserved on <body>
+ * via `--action-bar-height`, so it covers no content and causes no layout
+ * shift when it renders.
+ */
+import { PRIMARY_PHONE, company, telHref } from '../data/company';
+import Icon from './icons/Icon.astro';
+
+const actions = [
+  {
+    href: telHref(PRIMARY_PHONE),
+    icon: 'phone' as const,
+    label: 'Call',
+    sr: `Call ${company.legalName} on ${PRIMARY_PHONE.display}`,
+    classes: 'bg-brand-800 text-white',
+    rel: undefined,
+    target: undefined,
+  },
+  {
+    href: company.whatsapp.prefilled,
+    icon: 'whatsapp' as const,
+    label: 'WhatsApp',
+    sr: `Message ${company.legalName} on WhatsApp`,
+    classes: 'bg-brand-700 text-white',
+    rel: 'noopener noreferrer',
+    target: '_blank',
+  },
+  {
+    href: '/contact#quote',
+    icon: 'quote' as const,
+    label: 'Get a quote',
+    sr: 'Request a quotation',
+    classes: 'bg-accent-700 text-white',
+    rel: undefined,
+    target: undefined,
+  },
+];
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-50 h-(--action-bar-height) shadow-bar md:hidden"
+  role="group"
+  aria-label="Quick contact"
+>
+  <div class="grid h-full grid-cols-3">
+    {actions.map((action) => (
+      <a
+        href={action.href}
+        rel={action.rel}
+        target={action.target}
+        class:list={[
+          'flex flex-col items-center justify-center gap-1 transition-[filter] active:brightness-90',
+          action.classes,
+        ]}
+      >
+        <Icon name={action.icon} size={21} />
+        <span class="font-display text-[0.7rem] font-semibold tracking-wide">{action.label}</span>
+        <span class="sr-only">{action.sr}</span>
+      </a>
+    ))}
+  </div>
+</div>

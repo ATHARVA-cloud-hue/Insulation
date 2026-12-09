@@ -1,0 +1,63 @@
+---
+/**
+ * An animated statistic.
+ *
+ * The final value is rendered into the HTML, so the figure is correct with no
+ * JavaScript, under reduced-motion, and for any crawler reading the markup.
+ * The counter script only replaces the text while animating up to it — it
+ * never creates the number.
+ */
+interface Props {
+  value: number;
+  suffix?: string;
+  label: string;
+  detail?: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { value, suffix = '', label, detail, tone = 'light', class: className = '' } = Astro.props;
+const isDark = tone === 'dark';
+const formatted = value.toLocaleString('en-IN');
+---
+
+<div class:list={['flex flex-col', className]} data-reveal>
+  <p class="flex items-baseline font-display font-bold leading-none">
+    <span
+      class:list={[
+        'text-display md:text-display-lg tabular-nums',
+        isDark ? 'text-white' : 'text-brand-700',
+      ]}
+      data-count-to={value}
+      data-count-duration="1500"
+    >
+      {formatted}
+    </span>
+    {suffix && (
+      <span
+        aria-hidden="true"
+        class:list={[
+          'text-display-sm md:text-display',
+          isDark ? 'text-accent-400' : 'text-accent-600',
+        ]}
+      >
+        {suffix}
+      </span>
+    )}
+  </p>
+
+  <p
+    class:list={[
+      'mt-3 font-display text-sm font-semibold uppercase tracking-[0.12em]',
+      isDark ? 'text-brand-100' : 'text-ink-800',
+    ]}
+  >
+    {label}
+  </p>
+
+  {detail && (
+    <p class:list={['mt-1.5 text-sm leading-relaxed', isDark ? 'text-brand-200' : 'text-ink-600']}>
+      {detail}
+    </p>
+  )}
+</div>

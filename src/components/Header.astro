@@ -1,0 +1,141 @@
+---
+/**
+ * Sticky site header.
+ *
+ * The mobile menu is a CSS-only disclosure built on a hidden checkbox, so the
+ * header ships zero JavaScript. It is keyboard operable because the control is
+ * a real `<input>` with a `<label>`, and `aria-expanded` is not needed since
+ * the checkbox's own checked state conveys it to assistive technology.
+ */
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-aic.png';
+import { PRIMARY_PHONE, company, telHref } from '../data/company';
+import { isActivePath, mainNav } from '../data/nav';
+import Button from './ui/Button.astro';
+import Icon from './icons/Icon.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-hairline bg-white/95 backdrop-blur-sm supports-[backdrop-filter]:bg-white/85">
+  <div class="container-page flex h-(--header-height) items-center justify-between gap-6">
+    <a
+      href="/"
+      class="flex shrink-0 items-center rounded-sm"
+      aria-label={`${company.legalName} — home`}
+    >
+      <Image
+        src={logo}
+        alt={`${company.legalName} logo`}
+        widths={[200, 280, 400]}
+        sizes="(min-width: 768px) 240px, 190px"
+        loading="eager"
+        decoding="async"
+        class="h-9 w-auto md:h-11"
+      />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {mainNav.map((item) => {
+          const active = isActivePath(item.href, currentPath);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'relative block rounded-sm px-3 py-2 font-display text-sm font-semibold transition-colors',
+                  'after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-left',
+                  'after:scale-x-0 after:bg-accent-500 after:transition-transform after:duration-300',
+                  'hover:after:scale-x-100 motion-reduce:after:transition-none',
+                  active ? 'text-brand-700 after:scale-x-100' : 'text-ink-700 hover:text-brand-700',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a
+        href={telHref(PRIMARY_PHONE)}
+        class="inline-flex items-center gap-2 rounded-sm font-display text-sm font-semibold text-ink-800 transition-colors hover:text-brand-700"
+      >
+        <Icon name="phone" size={18} class="text-accent-600" />
+        {PRIMARY_PHONE.display}
+      </a>
+      <Button href="/contact#quote" variant="primary" size="sm" icon="arrow-right">
+        Get a quote
+      </Button>
+    </div>
+
+    <!-- Mobile disclosure: a real checkbox, so no JavaScript is needed. -->
+    <input type="checkbox" id="nav-toggle" class="peer sr-only lg:hidden" />
+    <label
+      for="nav-toggle"
+      class="inline-flex size-11 cursor-pointer items-center justify-center rounded-md border border-hairline text-ink-800 transition-colors hover:bg-ink-50 lg:hidden"
+    >
+      <span class="sr-only">Open and close the main menu</span>
+      <Icon name="menu" size={22} class="nav-icon-open" />
+      <Icon name="close" size={22} class="nav-icon-close" />
+    </label>
+
+    {/*
+      Scrim behind the open menu. It dims the page so the menu is unambiguously
+      the thing in front — without it, the hero's own call-to-action buttons
+      show beneath the panel and read as duplicates. It is a second <label> for
+      the same checkbox, so tapping outside the menu closes it, still with no
+      JavaScript. `absolute` rather than `fixed` because the header's
+      backdrop-filter makes it a containing block for fixed descendants.
+    */}
+    <label
+      for="nav-toggle"
+      aria-hidden="true"
+      class="invisible absolute inset-x-0 top-full h-0 cursor-pointer bg-ink-950/60 opacity-0 transition-opacity duration-300 peer-checked:visible peer-checked:h-screen peer-checked:opacity-100 motion-reduce:transition-none lg:hidden"
+    ></label>
+
+    <div
+      id="mobile-nav"
+      class="invisible absolute inset-x-0 top-full max-h-0 overflow-hidden border-b border-hairline bg-white opacity-0 transition-[max-height,opacity] duration-300 ease-[var(--ease-out-industrial)] peer-checked:visible peer-checked:max-h-[32rem] peer-checked:opacity-100 motion-reduce:transition-none lg:hidden"
+    >
+      <nav aria-label="Main menu" class="container-page py-4">
+        <ul class="flex flex-col divide-y divide-hairline">
+          {mainNav.map((item) => {
+            const active = isActivePath(item.href, currentPath);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'flex items-center justify-between py-3.5 font-display text-base font-semibold',
+                    active ? 'text-brand-700' : 'text-ink-800',
+                  ]}
+                >
+                  {item.label}
+                  <Icon name="arrow-right" size={18} class="text-ink-300" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="mt-5 flex flex-col gap-3 pb-2">
+          <Button href="/contact#quote" variant="primary" size="md" full icon="arrow-right">
+            Get a quote
+          </Button>
+          <a
+            href={telHref(PRIMARY_PHONE)}
+            class="inline-flex items-center justify-center gap-2 rounded-md border-2 border-brand-700 px-5 py-3 font-display font-semibold text-brand-700"
+          >
+            <Icon name="phone" size={18} />
+            {PRIMARY_PHONE.display}
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>

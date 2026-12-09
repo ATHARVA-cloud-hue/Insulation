@@ -1,0 +1,121 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactCta from '../components/sections/ContactCta.astro';
+import FaqAccordion from '../components/sections/FaqAccordion.astro';
+import { company } from '../data/company';
+import { faqCategories, faqs } from '../data/faqs';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+
+// Service-specific questions, grouped under their service.
+const serviceFaqGroups = services
+  .filter((service) => service.data.faqs.length > 0)
+  .map((service) => ({
+    title: service.data.shortTitle ?? service.data.title,
+    href: `/services/${service.id}`,
+    faqs: service.data.faqs,
+  }));
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL('/faq', site).href;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'FAQ', href: '/faq' },
+];
+
+// Every question on the page goes into one FAQPage node.
+const allFaqs = [...faqs, ...serviceFaqGroups.flatMap((group) => group.faqs)];
+---
+
+<BaseLayout
+  title="Frequently Asked Questions"
+  description={`Answers about insulation scope, materials, shutdown work, service area and quotations from ${company.legalName}, Vadodara.`}
+  schemas={[breadcrumbSchema(crumbs, site), faqSchema(allFaqs, pageUrl)]}
+>
+  <PageHeader
+    crumbs={crumbs}
+    eyebrow="FAQ"
+    title="Questions we get asked"
+    lead="General questions first, then the technical ones specific to each service. If your question is not here, call us — we would rather answer it properly than have you guess."
+    size="lg"
+  />
+
+  <section class="py-16 md:py-24">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.3fr_0.7fr] lg:gap-16">
+      <!-- In-page contents -->
+      <nav aria-label="Questions by topic" class="lg:sticky lg:top-28 lg:self-start">
+        <p class="font-display text-sm font-bold uppercase tracking-[0.14em] text-ink-500">
+          On this page
+        </p>
+        <ul class="mt-5 space-y-2.5">
+          {faqCategories.map((category) => (
+            <li>
+              <a
+                href={`#${category.toLowerCase().replace(/\s+/g, '-')}`}
+                class="text-sm text-ink-700 underline-offset-4 hover:text-brand-700 hover:underline"
+              >
+                {category}
+              </a>
+            </li>
+          ))}
+          <li class="border-t border-hairline pt-2.5">
+            <a
+              href="#by-service"
+              class="text-sm text-ink-700 underline-offset-4 hover:text-brand-700 hover:underline"
+            >
+              By service
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="space-y-14">
+        {faqCategories.map((category) => {
+          const items = faqs.filter((faq) => faq.category === category);
+          if (items.length === 0) return null;
+          const id = category.toLowerCase().replace(/\s+/g, '-');
+          return (
+            <div id={id}>
+              <h2 class="text-display-sm text-ink-900">{category}</h2>
+              <FaqAccordion faqs={items} class="mt-6" />
+            </div>
+          );
+        })}
+
+        <div id="by-service">
+          <h2 class="text-display-sm text-ink-900">By service</h2>
+          <p class="mt-3 text-ink-600">
+            Technical questions specific to each service line. Each links through to the full
+            service page.
+          </p>
+
+          <div class="mt-8 space-y-10">
+            {serviceFaqGroups.map((group) => (
+              <div>
+                <h3 class="font-display text-lg text-ink-900">
+                  <a
+                    href={group.href}
+                    class="underline-offset-4 hover:text-brand-700 hover:underline"
+                  >
+                    {group.title}
+                  </a>
+                </h3>
+                <FaqAccordion faqs={group.faqs} class="mt-4" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta
+    title="Still not sure?"
+    lead="Describe the situation on your plant and we will tell you what the work involves — including when the honest answer is that you do not need us yet."
+  />
+</BaseLayout>

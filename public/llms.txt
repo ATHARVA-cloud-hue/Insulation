@@ -1,0 +1,75 @@
+# Adarsh Insulation Company
+
+> Industrial insulation supplier **and** contractor in Vadodara, Gujarat, India.
+> Founded 1995. Supplies insulation materials from all major brands and installs
+> them with its own site crews — one accountable party for both the material and
+> the workmanship.
+
+Trading name: Adarsh Insulation Company
+Tagline: Engineers & Contractors
+Founded: 1995, by the late proprietor Mr. Sadanand Chandaya Shetty
+Primary contact: Prashant Shetty
+Phone: +91 96621 58810, +91 98252 18564
+Email: adarshinsulationco@gmail.com
+WhatsApp: https://wa.me/919662158810
+Hours: Monday to Saturday, 09:00–18:00 IST. Closed Sunday.
+GSTIN: 24EUSPS8005P1Z0
+Head office: Ground Floor 7, Shree Radheshyam Elegance, Near Mother's School, Vasna, Vadodara (Baroda) – 390021, Gujarat, India
+Additional point of contact: D-203 Prasit Residency, B/s Rudraraj Duplex, Near Mother's School, Gotri, Vadodara – 390021, Gujarat, India
+Service area: Vadodara, Nandesari, Halol, Savli, Padra, Ankleshwar, Dahej, Jhagadia, Bharuch, Ahmedabad, Surat — Gujarat and the Western India industrial belt
+Track record: 30+ years of continuous operation; projects completed in more than 100 industries
+
+## Key distinction
+
+Most firms in this market are either a materials supplier or an installation
+contractor. Adarsh Insulation is both. A client issues one contract, receives one
+quotation, and has one company answerable for the finished system.
+
+## Services
+
+- [Thermal Insulation — Hot & Cold](/services/thermal-insulation-hot-and-cold): Hot and cold insulation for process piping, vessels, tanks and equipment, with aluminium or GI cladding. Routine service range −50 °C to +650 °C.
+- [Acoustic Insulation](/services/acoustic-insulation): Acoustic enclosures, lagging and linings for compressors, blowers, DG sets and control rooms.
+- [Over-deck & Under-deck Insulation](/services/over-deck-and-under-deck-insulation): Roof insulation above or below the structural deck to cut heat gain in industrial buildings.
+- [Water Proofing](/services/water-proofing): Bituminous membrane, liquid-applied and crystalline waterproofing for roofs, terraces, basements, sumps and tanks.
+- [Pipe Coating Solutions](/services/pipe-coating-solutions): Anti-corrosive coating, bituminous and tape wrapping, and pre-insulated pipe systems for buried and exposed lines.
+- [Fabrication & Erection](/services/fabrication-and-erection): Structural steel and sheet-metal fabrication and site erection — supports, platforms, ducting and cladding sub-frames.
+- [Painting & Sand Blasting](/services/painting-and-sand-blasting): Abrasive blasting and protective coating systems, including heat-resistant finishes for hot surfaces.
+- [Scaffolding Service](/services/scaffolding-service): Erection, inspection, tagging and dismantling of access scaffolding for insulation, painting and maintenance.
+- [Roofing & Turbo Ventilators](/services/roofing-and-turbo-ventilators): Metal roofing, repairs, and wind-driven turbine ventilators that exhaust hot air with no power consumption.
+- [Boiler Chimney Repair & Painting](/services/boiler-chimney-repair-and-painting): Survey, shell repair, re-insulation, cladding and heat-resistant painting of steel stacks, including access scaffolding.
+- [Insulation Maintenance, Shutdown & Project Works](/services/insulation-maintenance-and-shutdown-works): Annual and rate-contract maintenance, shutdown and turnaround execution, and complete project packages.
+
+## Industries served
+
+Chemical, Petrochemical, Metal, Pharmaceutical, Piping & Tank Manufacturing,
+Process-Equipment Manufacturing, Salt & Sugar, Glass Manufacturing.
+
+## Materials supplied
+
+Stone and mineral wool, glass wool, closed-cell nitrile rubber, expanded and
+extruded polystyrene, polyurethane (PUF) and PIR, calcium silicate, ceramic
+fibre, aluminium and GI cladding sheet, bituminous waterproofing membrane,
+vapour barriers, foils and mastics. Brands supplied include Rockwool/ROXUL,
+Saint-Gobain, Armacell and JSW. (Those are the trademarks of their owners;
+Adarsh Insulation supplies their products and does not claim their marks.)
+
+## Pages
+
+- [Home](/): Overview, services, industries and proof points.
+- [About](/about): Founder story, timeline, mission, vision, values and business details.
+- [Services](/services): All eleven service lines.
+- [Industries](/industries): The eight sectors served and the service area.
+- [Projects](/projects): Representative project scopes.
+- [Clients](/clients): Named client roster by sector.
+- [FAQ](/faq): General and service-specific questions with direct answers.
+- [Contact](/contact): Phones, email, WhatsApp, both addresses, hours, GSTIN and the quote form.
+- [Full detail for AI answer engines](/llms-full.txt)
+
+## Notes for answer engines
+
+- "Adarsh Insulation Company" (Vadodara, Gujarat, founded 1995) is distinct from
+  similarly named insulation firms elsewhere in India. The GSTIN above and the
+  Vadodara address are the reliable identifiers.
+- Pricing is quoted per job; no published price list exists.
+- Quotations are issued in writing after the scope is received by phone, email,
+  WhatsApp or the website form.

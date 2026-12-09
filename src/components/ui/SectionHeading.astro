@@ -1,0 +1,88 @@
+---
+/**
+ * The standard section header: an oversized index numeral, a small tracked
+ * eyebrow with an orange rule, the heading, and an optional lead paragraph.
+ *
+ * The numeral is decorative (`aria-hidden`) — it is a visual device from
+ * engineering drawings, not content a screen reader should announce.
+ */
+interface Props {
+  /** Two-digit section index, e.g. "01". Omit to hide it. */
+  index?: string;
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  /** Heading level. Only one `h1` exists per page, so sections use h2. */
+  as?: 'h1' | 'h2' | 'h3';
+  align?: 'start' | 'center';
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const {
+  index,
+  eyebrow,
+  title,
+  lead,
+  as: Tag = 'h2',
+  align = 'start',
+  tone = 'light',
+  class: className = '',
+} = Astro.props;
+
+const isDark = tone === 'dark';
+---
+
+<div
+  class:list={[
+    'relative',
+    align === 'center' ? 'text-center mx-auto max-w-3xl' : 'max-w-3xl',
+    className,
+  ]}
+  data-reveal
+>
+  {(eyebrow || index) && (
+    <p
+      class:list={[
+        'rule-accent flex items-center gap-3 text-eyebrow uppercase',
+        align === 'center' && 'justify-center [&::after]:mx-auto',
+        isDark ? 'text-accent-300' : 'text-accent-700',
+      ]}
+    >
+      {/* Drawing-style reference mark. Decorative, so it is not announced. */}
+      {index && (
+        <span
+          aria-hidden="true"
+          class:list={['font-display tabular-nums', isDark ? 'text-white/40' : 'text-ink-400']}
+        >
+          {index}
+        </span>
+      )}
+      {index && eyebrow && (
+        <span aria-hidden="true" class={isDark ? 'text-white/25' : 'text-ink-300'}>
+          /
+        </span>
+      )}
+      {eyebrow}
+    </p>
+  )}
+
+  <Tag
+    class:list={['mt-5 text-display-sm md:text-display', isDark ? 'text-white' : 'text-ink-900']}
+  >
+    {title}
+  </Tag>
+
+  {lead && (
+    <p
+      class:list={[
+        'mt-4 text-base md:text-lg leading-relaxed',
+        isDark ? 'text-brand-100' : 'text-ink-600',
+      ]}
+    >
+      {lead}
+    </p>
+  )}
+
+  <slot />
+</div>

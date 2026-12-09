@@ -1,0 +1,258 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import ContactCta from '../../components/sections/ContactCta.astro';
+import FaqAccordion from '../../components/sections/FaqAccordion.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/icons/Icon.astro';
+import { PRIMARY_PHONE, company, telHref } from '../../data/company';
+import { industries } from '../../data/industries';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = { service: Awaited<ReturnType<typeof getCollection<'services'>>>[number] };
+
+const { service } = Astro.props;
+const { data } = service;
+const { Content } = await render(service);
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL(`/services/${service.id}`, site).href;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+  { name: data.shortTitle ?? data.title, href: `/services/${service.id}` },
+];
+
+const schemas = [
+  serviceSchema({
+    site,
+    name: data.title,
+    description: data.summary,
+    url: pageUrl,
+    serviceType: data.title,
+    image: new URL(data.image.src, site).href,
+  }),
+  breadcrumbSchema(crumbs, site),
+  ...(data.faqs.length > 0 ? [faqSchema(data.faqs, pageUrl)] : []),
+];
+
+// Other services, for the "related" rail.
+const allServices = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const related = allServices.filter((entry) => entry.id !== service.id).slice(0, 4);
+
+const relatedIndustries = industries.filter((industry) =>
+  (data.relatedIndustries ?? []).includes(industry.id),
+);
+---
+
+<BaseLayout
+  title={data.metaTitle ?? data.title}
+  description={data.summary}
+  schemas={schemas}
+  type="article"
+>
+  <PageHeader crumbs={crumbs} eyebrow="Service" title={data.title} lead={data.summary} size="lg">
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <Button href="/contact#quote" variant="primary" size="lg" icon="arrow-right">
+        Get a quote for this
+      </Button>
+      <Button
+        href={telHref(PRIMARY_PHONE)}
+        variant="inverse"
+        size="lg"
+        icon="phone"
+        iconPosition="start"
+      >
+        {PRIMARY_PHONE.display}
+      </Button>
+    </div>
+  </PageHeader>
+
+  <!-- Hero image + capability bullets -->
+  <section class="py-14 md:py-20">
+    <div class="container-page grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
+      <figure class="overflow-hidden rounded-lg border border-hairline" data-reveal>
+        <Image
+          src={data.image}
+          alt={data.imageAlt}
+          widths={[480, 760, 1100, 1500]}
+          sizes="(min-width: 1024px) 52vw, 92vw"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="aspect-[16/9] w-full object-cover"
+        />
+      </figure>
+
+      <div data-reveal data-reveal-step="2">
+        <div class="flex items-center gap-4">
+          <span class="flex size-14 shrink-0 items-center justify-center rounded-md bg-brand-700 text-white">
+            <Icon name={data.icon} size={30} animate />
+          </span>
+          <h2 class="font-display text-xl text-ink-900">What this covers</h2>
+        </div>
+
+        <ul class="mt-7 space-y-4">
+          {data.bullets.map((bullet) => (
+            <li class="flex gap-3.5">
+              <Icon name="check" size={19} class="mt-0.5 shrink-0 text-accent-600" />
+              <span class="text-sm leading-relaxed text-ink-700 md:text-base">{bullet}</span>
+            </li>
+          ))}
+        </ul>
+
+        {data.temperatureRange && (
+          <p class="mt-7 flex items-start gap-3 rounded-md border border-hairline bg-ink-50 p-4">
+            <Icon name="thermometer" size={19} class="mt-0.5 shrink-0 text-accent-700" />
+            <span class="text-sm text-ink-700">
+              <strong class="font-display font-semibold text-ink-900">Service range:</strong>{' '}
+              {data.temperatureRange}
+            </span>
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Long-form body -->
+  <section class="pb-16 md:pb-24">
+    <div class="container-page grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div class="prose-adarsh max-w-none [&_h2]:mt-12 [&_h2]:text-display-sm [&_h2]:text-ink-900 [&_h2:first-child]:mt-0 [&_li]:text-ink-700 [&_p]:mt-5 [&_p]:leading-relaxed [&_p]:text-ink-700 [&_strong]:font-semibold [&_strong]:text-ink-900 [&_ul]:mt-5 [&_ul]:space-y-2.5 [&_ul]:pl-5 [&_ul_li]:list-disc">
+        <Content />
+      </div>
+
+      <aside class="space-y-6">
+        {data.materials && (
+          <div class="rounded-lg border border-hairline bg-white p-6 shadow-card">
+            <h2 class="font-display text-sm font-bold uppercase tracking-[0.14em] text-ink-800">
+              Materials we use
+            </h2>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {data.materials.map((material) => (
+                <li class="rounded-full border border-hairline bg-ink-50 px-3 py-1.5 text-xs text-ink-700">
+                  {material}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {data.finishes && (
+          <div class="rounded-lg border border-hairline bg-white p-6 shadow-card">
+            <h2 class="font-display text-sm font-bold uppercase tracking-[0.14em] text-ink-800">
+              Finishes available
+            </h2>
+            <ul class="mt-4 space-y-2.5">
+              {data.finishes.map((finish) => (
+                <li class="flex gap-2.5 text-sm text-ink-700">
+                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-accent-600" />
+                  {finish}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {relatedIndustries.length > 0 && (
+          <div class="rounded-lg border border-hairline bg-white p-6 shadow-card">
+            <h2 class="font-display text-sm font-bold uppercase tracking-[0.14em] text-ink-800">
+              Common in
+            </h2>
+            <ul class="mt-4 space-y-3">
+              {relatedIndustries.map((industry) => (
+                <li>
+                  <a
+                    href="/industries"
+                    class="flex items-center gap-3 text-sm text-ink-700 underline-offset-4 hover:text-brand-700 hover:underline"
+                  >
+                    <Icon name={industry.icon} size={20} class="shrink-0 text-brand-600" />
+                    {industry.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="rounded-lg border border-brand-200 bg-brand-50 p-6">
+          <h2 class="font-display text-lg text-brand-900">Need this on your plant?</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-700">
+            Tell us the scope and we will quote it in writing. Survey visits in and around{' '}
+            {company.serviceArea.primary} are arranged at no charge.
+          </p>
+          <Button
+            href="/contact#quote"
+            variant="primary"
+            size="md"
+            full
+            icon="arrow-right"
+            class="mt-5"
+          >
+            Request a quotation
+          </Button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {data.faqs.length > 0 && (
+    <section class="bg-ink-50 py-16 md:py-24" aria-labelledby="service-faq">
+      <div class="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div>
+          <p class="rule-accent text-eyebrow uppercase text-accent-700">Questions</p>
+          <h2 id="service-faq" class="mt-5 text-display-sm text-ink-900">
+            About {(data.shortTitle ?? data.title).toLowerCase()}
+          </h2>
+        </div>
+        <FaqAccordion faqs={data.faqs} openFirst class="bg-white" />
+      </div>
+    </section>
+  )}
+
+  <section class="py-16 md:py-24" aria-labelledby="related-services">
+    <div class="container-page">
+      <h2 id="related-services" class="text-display-sm text-ink-900">
+        Related services
+      </h2>
+      <p class="mt-3 text-ink-600">
+        Most projects need more than one of these. We carry out all of them ourselves.
+      </p>
+
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {related.map((entry) => (
+          <li>
+            <a
+              href={`/services/${entry.id}`}
+              class="group flex h-full flex-col rounded-lg border border-hairline bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-card-hover motion-reduce:hover:translate-y-0"
+            >
+              <span class="inline-flex size-11 items-center justify-center rounded-md bg-brand-50 text-brand-700 transition-colors group-hover:bg-accent-500 group-hover:text-white">
+                <Icon name={entry.data.icon} size={23} />
+              </span>
+              <span class="mt-4 font-display text-base font-semibold text-ink-900">
+                {entry.data.shortTitle ?? entry.data.title}
+              </span>
+              <span class="mt-2 flex-1 text-sm leading-relaxed text-ink-600">
+                {entry.data.summary.split('.')[0]}.
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

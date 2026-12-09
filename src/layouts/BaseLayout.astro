@@ -1,0 +1,96 @@
+---
+/**
+ * The single page shell.
+ *
+ * Head order is deliberate: charset and viewport first, then preconnect-free
+ * self-hosted font preload, then the stylesheet, then metadata. There are no
+ * third-party origins to connect to at all, which is the cheapest possible
+ * path to a fast LCP.
+ */
+import '../styles/global.css';
+
+// Importing the font files as URLs gives us the exact hashed paths Vite emits,
+// so the preload hints point at the same assets the stylesheet requests — one
+// download each, not two.
+import archivoWoff2 from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import Seo from '../components/Seo.astro';
+import type { JsonLd } from '../lib/schema';
+import { buildSeo, type BuildSeoInput } from '../lib/seo';
+
+interface Props extends BuildSeoInput {
+  schemas?: JsonLd[];
+  /**
+   * The page's LCP image, preloaded so its download starts while the HTML is
+   * still being parsed. Pass all three parts together: `srcset` and `sizes`
+   * must match the `<img>` exactly, or the browser preloads one candidate and
+   * then downloads a different one.
+   */
+  preloadImage?: { src: string; srcset: string; sizes: string };
+  bodyClass?: string;
+}
+
+const { schemas = [], preloadImage, bodyClass = '', ...seoInput } = Astro.props;
+const seo = buildSeo(seoInput, Astro.url, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Self-hosted fonts, preloaded so above-the-fold text never swaps late. -->
+    <link rel="preload" as="font" type="font/woff2" href={archivoWoff2} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin="anonymous" />
+    {preloadImage && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImage.src}
+        imagesrcset={preloadImage.srcset}
+        imagesizes={preloadImage.sizes}
+        fetchpriority="high"
+      />
+    )}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <Seo seo={seo} schemas={schemas} />
+  </head>
+
+  <body class={bodyClass}>
+    <a href="#main" class="skip-link">
+      Skip to main content
+    </a>
+
+    <Header />
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <MobileActionBar />
+
+    <script>
+      // The only script on the page. Deferred by Astro, idle-scheduled here, and
+      // it exits immediately when the user prefers reduced motion.
+      import { initMotion } from '../lib/reveal';
+
+      const start = () => initMotion();
+      const idle = window.requestIdleCallback;
+      if (typeof idle === 'function') {
+        idle(start, { timeout: 1200 });
+      } else {
+        setTimeout(start, 180);
+      }
+    </script>
+  </body>
+</html>

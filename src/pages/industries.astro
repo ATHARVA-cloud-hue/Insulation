@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactCta from '../components/sections/ContactCta.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Icon from '../components/icons/Icon.astro';
+import storageTank from '../assets/photos/storage-tank.jpg';
+import { company } from '../data/company';
+import { industries, insulationBenefits } from '../data/industries';
+import { breadcrumbSchema } from '../lib/schema';
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Industries', href: '/industries' },
+];
+---
+
+<BaseLayout
+  title="Industries We Serve — Chemical, Pharma, Petrochemical & More"
+  description={`${company.legalName} insulates plants across eight sectors — chemical, petrochemical, metal, pharmaceutical, piping and tank manufacturing, process equipment, salt and sugar, and glass — throughout Gujarat and Western India.`}
+  schemas={[breadcrumbSchema(crumbs, site)]}
+>
+  <PageHeader
+    crumbs={crumbs}
+    eyebrow="Industries"
+    title="Eight sectors, one set of standards"
+    lead="Every plant has its own hazards, permit regime and shutdown calendar. What does not change is the requirement: insulation that performs for its design life, and a contractor who works safely inside a live plant and finishes on schedule."
+    size="lg"
+  />
+
+  <section class="py-16 md:py-24" aria-labelledby="industry-list">
+    <div class="container-page">
+      <h2 id="industry-list" class="sr-only">
+        Industries we serve
+      </h2>
+
+      <ul class="grid gap-6 md:grid-cols-2">
+        {industries.map((industry, index) => (
+          <li
+            class="group flex flex-col rounded-lg border border-hairline bg-white p-7 shadow-card transition-[border-color,box-shadow] duration-300 hover:border-brand-200 hover:shadow-card-hover sm:p-8"
+            data-reveal
+            data-reveal-step={String((index % 2) * 2)}
+          >
+            <div class="flex items-start gap-5">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-md bg-brand-700 text-white transition-colors group-hover:bg-accent-600">
+                <Icon name={industry.icon} size={30} animate />
+              </span>
+              <div>
+                <h3 class="font-display text-xl text-ink-900">{industry.name}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-ink-600">{industry.summary}</p>
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-hairline pt-5">
+              <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-500">
+                Typical applications
+              </p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {industry.applications.map((application) => (
+                  <li class="rounded-full border border-hairline bg-ink-50 px-3 py-1.5 text-xs text-ink-700">
+                    {application}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section
+    class="relative overflow-hidden bg-brand-900 py-16 text-white md:py-24"
+    aria-labelledby="value-heading"
+  >
+    <div aria-hidden="true" class="blueprint-grid-dark absolute inset-0 opacity-60"></div>
+
+    <div class="container-page relative grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div>
+        <SectionHeading
+          eyebrow="The business case"
+          title="Energy efficiency and condensation control, in every sector"
+          lead="Whatever the plant makes, insulation is doing the same four jobs. These are the outcomes worth measuring after the work is done."
+          tone="dark"
+        />
+        <h2 id="value-heading" class="sr-only">
+          Why insulation matters across industries
+        </h2>
+
+        <div class="mt-10 overflow-hidden rounded-lg" data-reveal>
+          <Image
+            src={storageTank}
+            alt="Large insulated industrial bulk storage tank at a process plant"
+            widths={[480, 760, 1100]}
+            sizes="(min-width: 1024px) 40vw, 92vw"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[16/9] w-full object-cover opacity-90"
+          />
+        </div>
+      </div>
+
+      <ul class="grid gap-5 sm:grid-cols-2">
+        {insulationBenefits.map((benefit, index) => (
+          <li
+            class="rounded-lg border border-white/15 bg-brand-800/50 p-6"
+            data-reveal
+            data-reveal-step={String(Math.min(index, 5))}
+          >
+            <span class="inline-flex size-11 items-center justify-center rounded-md bg-accent-700 text-white">
+              <Icon name={benefit.icon} size={23} animate />
+            </span>
+            <h3 class="mt-4 font-display text-lg text-white">{benefit.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-brand-200">{benefit.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="area-heading">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Where we work"
+        title="Vadodara, Gujarat and the Western India industrial belt"
+        lead="We are based in Vadodara and mobilise crews to site across the region. These are the areas we work in most often."
+      />
+      <h2 id="area-heading" class="sr-only">
+        Our service area
+      </h2>
+
+      <ul class="mt-10 flex flex-wrap gap-2.5">
+        {company.serviceArea.places.map((place) => (
+          <li class="flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-sm text-ink-700">
+            <Icon name="pin" size={15} class="text-accent-600" />
+            {place}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactCta
+    title="Working in a sector not listed here?"
+    lead="The principles do not change much from one plant to the next. Tell us the duty — temperature, medium, environment, access — and we will tell you what the job needs."
+  />
+</BaseLayout>

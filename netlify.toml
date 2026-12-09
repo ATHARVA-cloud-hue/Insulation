@@ -1,4 +1,4 @@
-﻿# Netlify deployment configuration - Adarsh Insulation Company
+# Netlify deployment configuration - Adarsh Insulation Company
 #
 # The site is fully static: Netlify runs `npm run build` and serves `dist/`.
 # No adapter, no serverless functions, no runtime secrets.

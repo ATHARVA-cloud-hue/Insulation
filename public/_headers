@@ -1,4 +1,4 @@
-﻿# Cloudflare Pages header rules (also read by Netlify as a fallback).
+# Cloudflare Pages header rules (also read by Netlify as a fallback).
 #
 # Copied verbatim into dist/ at build time, because anything in public/ is
 # published as-is. Keep this in step with netlify.toml and vercel.json.
